@@ -50,13 +50,11 @@ export default function Home() {
 
     try {
       // Call the API endpoint
-      const apiResponse = await analyzeNumerologyAPI(
-        inputText.trim(),
-        'brand' // Default to brand since we removed the selection
-      );
+      const apiResponse = await analyzeNumerologyAPI({ name: inputText.trim() });
 
       if (apiResponse.success && apiResponse.data) {
         setResult(apiResponse.data.result);
+        console.log(apiResponse.data.result)
       } else {
         console.error('API Error:', apiResponse.error);
         // You could show an error message to the user here
@@ -233,59 +231,82 @@ export default function Home() {
 
         {/* Features Grid - Only show when not searched */}
         {!hasSearched && (
-          <div
-            className='grid grid-cols-1 lg:grid-cols-3 gap-8 w-full max-w-6xl animate-slide-up mt-24 mx-auto'
-            style={{ animationDelay: '0.6s' }}
-          >
-            <Card className='card-cosmic hover-lift group relative overflow-hidden'>
-              <div className='absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500' />
-              <CardContent className='p-8 text-center relative z-10'>
-                <div className='w-16 h-16 bg-gradient-to-br from-purple-500/20 to-purple-600/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300'>
-                  <Brain className='w-8 h-8 text-purple-400' />
-                </div>
-                <h3 className='text-xl font-bold text-white mb-3'>
-                  Chaldean System
-                </h3>
-                <p className='text-white/70 leading-relaxed'>
-                  Ancient Babylonian numerology with profound compound number
-                  meanings and mystical insights
-                </p>
-              </CardContent>
-            </Card>
+  <div
+    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl animate-slide-up mt-24 mx-auto"
+    style={{ animationDelay: '0.6s' }}
+  >
+    {/* Chaldean */}
+    <Card className="card-cosmic hover-lift group relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <CardContent className="p-8 text-center relative z-10">
+        <div className="w-16 h-16 bg-gradient-to-br from-purple-500/20 to-purple-600/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+          <Brain className="w-8 h-8 text-purple-400" />
+        </div>
+        <h3 className="text-xl font-bold text-white mb-3">Chaldean System</h3>
+        <p className="text-white/70 leading-relaxed">
+          Ancient Babylonian numerology with profound compound number meanings and mystical insights
+        </p>
+      </CardContent>
+    </Card>
 
-            <Card className='card-cosmic hover-lift group relative overflow-hidden'>
-              <div className='absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500' />
-              <CardContent className='p-8 text-center relative z-10'>
-                <div className='w-16 h-16 bg-gradient-to-br from-blue-500/20 to-blue-600/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300'>
-                  <Stars className='w-8 h-8 text-blue-400' />
-                </div>
-                <h3 className='text-xl font-bold text-white mb-3'>
-                  Pythagorean System
-                </h3>
-                <p className='text-white/70 leading-relaxed'>
-                  Classical Western numerology featuring master numbers and
-                  divine mathematical principles
-                </p>
-              </CardContent>
-            </Card>
+    {/* Pythagorean */}
+    <Card className="card-cosmic hover-lift group relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <CardContent className="p-8 text-center relative z-10">
+        <div className="w-16 h-16 bg-gradient-to-br from-blue-500/20 to-blue-600/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+          <Stars className="w-8 h-8 text-blue-400" />
+        </div>
+        <h3 className="text-xl font-bold text-white mb-3">Pythagorean System</h3>
+        <p className="text-white/70 leading-relaxed">
+          Classical Western numerology featuring master numbers and divine mathematical principles
+        </p>
+      </CardContent>
+    </Card>
 
-            <Card className='card-cosmic hover-lift group relative overflow-hidden'>
-              <div className='absolute inset-0 bg-gradient-to-br from-pink-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500' />
-              <CardContent className='p-8 text-center relative z-10'>
-                <div className='w-16 h-16 bg-gradient-to-br from-pink-500/20 to-pink-600/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300'>
-                  <Heart className='w-8 h-8 text-pink-400' />
-                </div>
-                <h3 className='text-xl font-bold text-white mb-3'>
-                  Kabbalah System
-                </h3>
-                <p className='text-white/70 leading-relaxed'>
-                  Sacred Jewish mystical tradition revealing spiritual essence
-                  and divine connections
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        )}
+    {/* Kabbalah */}
+    <Card className="card-cosmic hover-lift group relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-pink-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <CardContent className="p-8 text-center relative z-10">
+        <div className="w-16 h-16 bg-gradient-to-br from-pink-500/20 to-pink-600/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+          <Heart className="w-8 h-8 text-pink-400" />
+        </div>
+        <h3 className="text-xl font-bold text-white mb-3">Kabbalah System</h3>
+        <p className="text-white/70 leading-relaxed">
+          Sacred Jewish mystical tradition revealing spiritual essence and divine connections
+        </p>
+      </CardContent>
+    </Card>
+
+    {/* Vedic */}
+    <Card className="card-cosmic hover-lift group relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <CardContent className="p-8 text-center relative z-10">
+        <div className="w-16 h-16 bg-gradient-to-br from-emerald-500/20 to-emerald-600/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+          <Crown className="w-8 h-8 text-emerald-400" />
+        </div>
+        <h3 className="text-xl font-bold text-white mb-3">Vedic System</h3>
+        <p className="text-white/70 leading-relaxed">
+          Ancient Indian numerology focusing on planetary influence, karma, and element balance
+        </p>
+      </CardContent>
+    </Card>
+
+    {/* Chinese */}
+    <Card className="card-cosmic hover-lift group relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <CardContent className="p-8 text-center relative z-10">
+        <div className="w-16 h-16 bg-gradient-to-br from-yellow-400/20 to-orange-400/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+          <Shield className="w-8 h-8 text-yellow-400" />
+        </div>
+        <h3 className="text-xl font-bold text-white mb-3">Chinese System</h3>
+        <p className="text-white/70 leading-relaxed">
+          Lo-Shu grid numerology with lucky numbers and Feng Shui guidance
+        </p>
+      </CardContent>
+    </Card>
+  </div>
+)}
+
 
         {/* Results Section - Shows below when hasSearched is true */}
         {result && hasSearched && (

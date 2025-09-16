@@ -43,6 +43,8 @@ export interface AnalysisResult {
   chaldean: SystemResult;
   pythagorean: SystemResult;
   kabbalah: SystemResult;
+  vedic: SystemResult;
+  chinese: SystemResult;
 }
 
 // --- Reference Data Object ---
@@ -139,6 +141,19 @@ export const NUMEROLOGY_REFERENCE = {
       X: 6,
       Y: 7,
       Z: 8,
+    },
+    vedic: {
+      // Vedic mappings vary by tradition; here's a reasonable adapted chart
+      A: 5, B: 1, C: 3, D: 4, E: 5, F: 8, G: 3, H: 5, I: 1, J: 1, K: 2, L: 3,
+      M: 4, N: 5, O: 7, P: 8, Q: 1, R: 2, S: 3, T: 4, U: 6, V: 6, W: 6, X: 5,
+      Y: 1, Z: 7,
+    },
+    // --- NEW: Chinese (Lo-Shu inspired mapping, adapted for Latin letters) ---
+    chinese: {
+      // We map letters onto 1-9 range by a simple adapted chart (can be tuned)
+      A: 1, B: 2, C: 3, D: 4, E: 5, F: 6, G: 7, H: 8, I: 9, J: 1, K: 2, L: 3,
+      M: 4, N: 5, O: 6, P: 7, Q: 8, R: 9, S: 1, T: 2, U: 3, V: 4, W: 5, X: 6,
+      Y: 7, Z: 8,
     },
   },
   /**
@@ -791,6 +806,30 @@ export const NUMEROLOGY_REFERENCE = {
         positiveTraits: 'Completion, generosity, selflessness, compassion.',
         negativeTraits: 'Arrogance, emotional detachment, over-extension.',
       },
+    },
+    vedic: {
+      1: { codeword: 'Sovereign', wealth: 75, auspicious: 70, positiveTraits: 'Leadership, willpower, initiative.', negativeTraits: 'Stubbornness, pride.' },
+      2: { codeword: 'Supporter', wealth: 60, auspicious: 65, positiveTraits: 'Diplomacy, empathy.', negativeTraits: 'Dependency, indecision.' },
+      3: { codeword: 'Creator', wealth: 70, auspicious: 75, positiveTraits: 'Expression, creativity.', negativeTraits: 'Scattered energy.' },
+      4: { codeword: 'Stability', wealth: 55, auspicious: 50, positiveTraits: 'Practical, steady.', negativeTraits: 'Rigidity.' },
+      5: { codeword: 'Freedom', wealth: 65, auspicious: 70, positiveTraits: 'Adventurous, adaptable.', negativeTraits: 'Restlessness.' },
+      6: { codeword: 'Nourisher', wealth: 85, auspicious: 85, positiveTraits: 'Care, responsibility.', negativeTraits: 'Over-care, anxiety.' },
+      7: { codeword: 'Seer', wealth: 50, auspicious: 60, positiveTraits: 'Intuition, study.', negativeTraits: 'Aloofness.' },
+      8: { codeword: 'Authority', wealth: 90, auspicious: 90, positiveTraits: 'Power, business acumen.', negativeTraits: 'Materialism.' },
+      9: { codeword: 'Completion', wealth: 80, auspicious: 80, positiveTraits: 'Compassion, philanthropy.', negativeTraits: 'Over-giving.' },
+    },
+
+    // --- NEW: CHINESE (Lo-Shu style 1..9) ---
+    chinese: {
+      1: { codeword: 'Initiative', wealth: 70, auspicious: 70, positiveTraits: 'Leadership, new beginnings.', negativeTraits: 'Impatience, isolation.' },
+      2: { codeword: 'Harmony', wealth: 60, auspicious: 65, positiveTraits: 'Partnership, balance.', negativeTraits: 'Indecision.' },
+      3: { codeword: 'Growth', wealth: 75, auspicious: 75, positiveTraits: 'Expansion, creativity.', negativeTraits: 'Scattering energy.' },
+      4: { codeword: 'Foundation', wealth: 50, auspicious: 50, positiveTraits: 'Stability, diligence.', negativeTraits: 'Rigidity, obstacles.' },
+      5: { codeword: 'Center', wealth: 65, auspicious: 65, positiveTraits: 'Adaptation, change.', negativeTraits: 'Instability.' },
+      6: { codeword: 'Flow', wealth: 80, auspicious: 80, positiveTraits: 'Smoothness, good luck.', negativeTraits: 'Complacency.' },
+      7: { codeword: 'Reflection', wealth: 55, auspicious: 60, positiveTraits: 'Introspection, analysis.', negativeTraits: 'Isolation.' },
+      8: { codeword: 'Prosperity', wealth: 95, auspicious: 95, positiveTraits: 'Wealth, authority.', negativeTraits: 'Greed, excess.' },
+      9: { codeword: 'Completion', wealth: 85, auspicious: 85, positiveTraits: 'Fulfillment, leadership.', negativeTraits: 'Burnout if overused.' },
     },
   },
   /**
